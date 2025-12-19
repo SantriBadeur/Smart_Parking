@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 overflow-hidden">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0">E-TICKET PARKIR</h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <h2 class="text-primary mb-1">{{ ticket['tempat'] }}</h2>
+                    <p class="text-muted small">Status: <span class="badge bg-success">Berhasil Dipesan</span></p>
+                    
+                    <hr class="dashed">
+                    
+                    <div class="row text-start my-4">
+                        <div class="col-6 mb-3">
+                            <label class="small text-muted d-block">PLAT NOMOR</label>
+                            <span class="fw-bold">{{ ticket['plat'] }}</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="small text-muted d-block">BIAYA (ESTIMASI)</label>
+                            <span class="fw-bold text-success">{{ ticket['biaya'] }}</span>
+                        </div>
+                        <div class="col-12">
+                            <label class="small text-muted d-block">WAKTU MASUK</label>
+                            <span class="fw-bold">{{ ticket['tanggal'] }}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-3 rounded mb-4">
+                        <p class="small text-muted mb-0 text-uppercase ls-wide">Scan Barcode saat Masuk</p>
+                        <i class="bi bi-qr-code" style="font-size: 80px;"></i>
+                    </div>
+
+                    <a href="{{ url_for('driver_map') }}" class="btn btn-outline-primary w-100 mb-2">Kembali ke Peta</a>
+                    <button onclick="window.print()" class="btn btn-dark w-100">Cetak Tiket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashed { border-top: 2px dashed #dee2e6; }
+.ls-wide { letter-spacing: 2px; }
+</style>
+{% endblock %}

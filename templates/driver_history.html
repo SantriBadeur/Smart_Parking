@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Lokasi Parkir</th>
+            <th>Tanggal</th>
+            <th>Biaya</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history %}
+        <tr>
+            <td>{{ item['tempat'] }}</td>
+            <td>{{ item['tanggal'] }}</td>
+            <td>{{ item['biaya'] }}</td>
+            <td><span class="badge bg-success">Selesai</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

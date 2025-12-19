@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 mb-4">
+                <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Parking Lot" style="height: 250px; object-fit: cover; border-radius: 15px 15px 0 0;">
+                
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">Parkir Tersedia</span>
+                    <h4 class="card-title">{{ lahan['nama_lahan'] }}</h4>
+                    <strong><i class="bi bi-info-circle"></i> Info Kapasitas:</strong><br>
+    Sisa Slot Tersedia: {{ sisa_slot }} / {{ lahan['kapasitas'] }}
+                    <p class="text-muted"><i class="bi bi-geo-alt"></i> {{ lahan['alamat'] }}</p>
+                    <hr>
+                    <h6>Fasilitas:</h6>
+                    <p class="small text-secondary">{{ lahan['fasilitas'] }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-4">
+    <h5 class="mb-4">Detail Reservasi</h5>
+    
+    <form action="{{ url_for('process_booking') }}" method="POST">
+        <input type="hidden" name="tempat" value="{{ lahan['nama_lahan'] }}">
+        <input type="hidden" name="biaya_per_jam" id="pricePerHour" value="{{ lahan['harga'] }}">
+        <input type="hidden" name="biaya" id="hiddenBiaya" value="Rp {{ lahan['harga'] }}">
+
+        <div class="mb-3">
+            <label class="form-label text-muted small">Nomor Plat Kendaraan</label>
+            <input type="text" name="plat" class="form-control form-control-lg" placeholder="B 1234 ABC" required>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label text-muted small">Waktu Masuk</label>
+                <input type="time" name="waktu_masuk" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label text-muted small">Estimasi Durasi (Jam)</label>
+                <select class="form-select" id="durationSelect" name="durasi">
+                    <option value="1">1 Jam</option>
+                    <option value="2">2 Jam</option>
+                    <option value="3">3 Jam</option>
+                    <option value="4">4 Jam</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="bg-light p-3 rounded mb-4">
+            <div class="d-flex justify-content-between">
+                <span class="text-secondary">Harga per Jam:</span>
+                <span class="fw-bold">Rp {{ "{:,}".format(lahan['harga']) }}</span>
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+                <span class="text-secondary">Total Estimasi:</span>
+                <span class="fw-bold text-primary" id="totalPrice">Rp {{ "{:,}".format(lahan['harga']) }}</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Konfirmasi & Bayar</button>
+    </form>
+</div>
+    </div>
+</div>
+
+<script>
+    const durationSelect = document.getElementById('durationSelect');
+    const totalPriceDisplay = document.getElementById('totalPrice');
+    const hiddenBiaya = document.getElementById('hiddenBiaya');
+    // Mengambil harga asli dari hidden input yang dikirim Flask
+    const pricePerHour = parseInt(document.getElementById('pricePerHour').value);
+
+    durationSelect.addEventListener('change', (e) => {
+        const total = e.target.value * pricePerHour;
+        const formatted = 'Rp ' + total.toLocaleString('id-ID');
+        
+        totalPriceDisplay.innerText = formatted;
+        hiddenBiaya.value = formatted;
+    });
+</script>
+{% endblock %}

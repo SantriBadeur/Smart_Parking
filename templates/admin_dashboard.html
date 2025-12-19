@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Panel Kendali Admin</h2>
+        <span class="badge bg-danger">Mode Administrator</span>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm bg-primary text-white p-3">
+                <small>Total Lahan</small>
+                <h3>{{ stats.lahan }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm bg-success text-white p-3">
+                <small>Total Pendapatan</small>
+                <h3>Rp {{ "{:,}".format(stats.income).replace(',', '.') }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm bg-dark text-white p-3">
+                <small>Total Transaksi</small>
+                <h3>{{ stats.transaksi }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">Persetujuan Lahan Host Baru</div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Nama Lahan</th>
+                        <th>Alamat</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in pending %}
+                    <tr>
+                        <td>{{ l['nama_lahan'] }}</td>
+                        <td>{{ l['alamat'] }}</td>
+                        <td class="text-center">
+                            <a href="{{ url_for('approve_lahan', id=l['id']) }}" class="btn btn-success btn-sm">Verifikasi</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center py-4 text-muted">Belum ada pendaftaran lahan baru.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">Laporan Transaksi Seluruh Sistem</div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Lokasi</th>
+                        <th>Plat</th>
+                        <th>Biaya</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in laporan %}
+                    <tr>
+                        <td>#{{ log['id'] }}</td>
+                        <td>{{ log['tempat'] }}</td>
+                        <td><span class="badge bg-dark">{{ log['plat'] }}</span></td>
+                        <td>{{ log['biaya'] }}</td>
+                        <td>
+                            <span class="badge {{ 'bg-success' if log['status'] == 'selesai' else 'bg-warning text-dark' }}">
+                                {{ log['status'] }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if users %}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">Manajemen Pengguna</div>
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u['email'] }}</td>
+                        <td>
+                            <span class="badge bg-light text-dark border">{{ u['role'] }}</span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('delete_user', id=u['id']) }}" 
+                               class="btn btn-sm btn-outline-danger" 
+                               onclick="return confirm('Yakin ingin menghapus pengguna ini?')">
+                               Hapus
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div> 
+{% endblock %}
